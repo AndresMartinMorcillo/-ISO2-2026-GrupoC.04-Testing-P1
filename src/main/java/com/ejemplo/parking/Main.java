@@ -15,17 +15,19 @@ public class Main {
         try {
             ejecutar(consola, new Parking());
         } catch (NoSuchElementException e) {
-            consola.escribir(""); // el usuario ha cerrado la entrada (Ctrl+Z / Ctrl+D)
+            consola.escribir("");
         }
         consola.escribir("Hasta pronto.");
     }
 
     static void ejecutar(Consola consola, Parking parking) {
         consola.escribir("=== Calculadora de tarifa del aparcamiento ===");
-
         LocalDateTime entrada = consola.leerFechaHora("Fecha/hora de entrada");
         LocalDateTime salida = consola.leerFechaHora("Fecha/hora de salida");
+        mostrarCoste(consola, parking, entrada, salida);
+    }
 
+    private static void mostrarCoste(Consola consola, Parking parking, LocalDateTime entrada, LocalDateTime salida) {
         try {
             BigDecimal coste = parking.calcularCoste(entrada, salida);
             consola.escribir("Coste total: " + coste.toPlainString() + " EUR");

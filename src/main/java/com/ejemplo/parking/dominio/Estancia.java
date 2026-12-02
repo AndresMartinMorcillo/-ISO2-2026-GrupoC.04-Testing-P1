@@ -3,11 +3,6 @@ package com.ejemplo.parking.dominio;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-/**
- * Representa el ticket de entrada y el de salida de un aparcamiento.
- * Las comprobaciones se hacen en el constructor, de modo que no puede
- * existir una Estancia inválida. Es inmutable (campos final, sin setters).
- */
 public final class Estancia {
 
     private final LocalDateTime entrada;
