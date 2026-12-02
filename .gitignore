@@ -1,0 +1,13 @@
+# Maven
+target/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Generado por la extensión de Java de VS Code
+.github/modernize/
